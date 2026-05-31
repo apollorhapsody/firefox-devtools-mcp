@@ -176,8 +176,9 @@ export class FirefoxCore {
         }
       }
 
-      // Configure geckodriver service to capture output
-      const serviceBuilder = new firefox.ServiceBuilder();
+      const geckodriverPath = await findGeckodriver();
+      logDebug(`Using geckodriver: ${geckodriverPath}`);
+      const serviceBuilder = new firefox.ServiceBuilder(geckodriverPath);
 
       // If we have a log file, open it and redirect geckodriver output there
       // This captures both geckodriver logs and Firefox stderr (including MOZ_LOG)
